@@ -1,0 +1,62 @@
+{
+  "download_date": "2026-12-05",
+  "source": "Yahoo Finance chart API",
+  "price_field": "close",
+  "price_field_semantics": "The committed CSV has a single column named 'close'. The original Yahoo Finance API response was not archived, so it cannot be proven from the repository whether that column came from Yahoo's quote.close (as-traded, split-adjusted only) or indicators.adjclose (also dividend-adjusted). An earlier version of this file said 'close (Yahoo adjusted)'; that was an unsupported claim and has been withdrawn. Independent spot-checks (data/real/spot_checks.json) show 12 of 12 sampled NIFTYBEES values equal the publicly quoted NSE close to 0.01, which is consistent with unadjusted closes for NIFTYBEES; JUNIORBEES, GOLDBEES and GSEC10YEAR were not spot-checked. Adj Close is NOT claimed.",
+  "adjustment_status": "undetermined",
+  "raw_response_archived": false,
+  "checksums": {
+    "file": "data/real/prices.csv",
+    "sha256_raw_bytes": "8f3452cdf8372960ce17b94b5b514cf378e2730ef6bfc7ce7a67bd8801b216d1",
+    "sha256_lf_normalized": "6fad103b11c4102b0574a8c954cac0ea669a3dfe80df57329b9ab3bea9ad1c71",
+    "note": "The runtime integrity gate uses the LF-normalized digest so CRLF/LF checkouts agree. Tamper-evidence only, not proof of authenticity."
+  },
+  "aligned_sessions": 520,
+  "date_range": [
+    "2024-10-18",
+    "2026-11-30"
+  ],
+  "instruments": {
+    "NIFTYBEES": {
+      "yahoo_symbol": "NIFTYBEES.NS",
+      "longName": "Nippon India ETF Nifty 50 BeES",
+      "currency": "INR",
+      "n_raw": 718,
+      "first": "2024-01-01",
+      "last": "2026-11-30"
+    },
+    "JUNIORBEES": {
+      "yahoo_symbol": "JUNIORBEES.NS",
+      "longName": "Nippon India ETF Nifty Next 50 Junior BeES",
+      "currency": "INR",
+      "n_raw": 718,
+      "first": "2024-01-01",
+      "last": "2026-11-30"
+    },
+    "GOLDBEES": {
+      "yahoo_symbol": "GOLDBEES.NS",
+      "longName": "Nippon India ETF Gold BeES",
+      "currency": "INR",
+      "n_raw": 718,
+      "first": "2024-01-01",
+      "last": "2026-11-30"
+    },
+    "GSEC10YEAR": {
+      "yahoo_symbol": "GSEC10YEAR.NS",
+      "longName": "Mirae Asset Nifty 8-13 yr G-Sec ETF",
+      "currency": "INR",
+      "n_raw": 716,
+      "first": "2024-01-01",
+      "last": "2026-11-30"
+    }
+  },
+  "instruments_note": "n_raw/first/last describe the original pre-alignment download recorded by the acquisition step; the raw download is not archived, so these fields cannot be re-verified from this repository. Post-alignment counts are in data/real/INTEGRITY_REPORT.md.",
+  "cleaning": [
+    "Dropped null/non-positive closes",
+    "Aligned to intersection (no forward-fill)",
+    "Last 520 common sessions",
+    "Outlier halt handled by engine (>25% move)"
+  ],
+  "cleaning_note": "Cleaning steps are as recorded by the original acquisition step (not re-verifiable). The audit that produced INTEGRITY_REPORT.md found nothing to clean and did NOT modify prices.csv.",
+  "notes": "NSE ETF daily closes. Offline reproducible via the committed CSV. Optional re-acquisition: scripts/fetch_real_data.py (writes to a separate path, never overwrites this file)."
+}

@@ -1,0 +1,186 @@
+{
+  "file": "data/real/prices.csv",
+  "bytes": 64253,
+  "crlf_lines": 2081,
+  "sha256_raw_bytes": "8f3452cdf8372960ce17b94b5b514cf378e2730ef6bfc7ce7a67bd8801b216d1",
+  "sha256_lf_normalized": "6fad103b11c4102b0574a8c954cac0ea669a3dfe80df57329b9ab3bea9ad1c71",
+  "provenance_checksum_ok": true,
+  "total_rows": 2080,
+  "rows_with_unknown_symbol": 0,
+  "aligned_sessions": 520,
+  "aligned_first": "2024-10-18",
+  "aligned_last": "2026-11-30",
+  "union_dates": 520,
+  "instruments": {
+    "NIFTYBEES": {
+      "rows": 520,
+      "duplicates": 0,
+      "conflicting_duplicates": 0,
+      "unparseable_price": 0,
+      "non_positive": 0,
+      "bad_date": 0,
+      "observations": 520,
+      "first": "2024-10-18",
+      "last": "2026-11-30",
+      "missing_vs_union": 0,
+      "weekend_dated": [
+        "2025-02-01"
+      ],
+      "min": 247.49,
+      "max": 297.55,
+      "largest_daily_move": 0.039,
+      "largest_daily_move_date": "2026-04-08",
+      "unchanged_close_days": 3,
+      "sorted_ascending": true
+    },
+    "JUNIORBEES": {
+      "rows": 520,
+      "duplicates": 0,
+      "conflicting_duplicates": 0,
+      "unparseable_price": 0,
+      "non_positive": 0,
+      "bad_date": 0,
+      "observations": 520,
+      "first": "2024-10-18",
+      "last": "2026-11-30",
+      "missing_vs_union": 0,
+      "weekend_dated": [
+        "2025-02-01"
+      ],
+      "min": 612.08,
+      "max": 809.0,
+      "largest_daily_move": 0.048,
+      "largest_daily_move_date": "2026-04-08",
+      "unchanged_close_days": 3,
+      "sorted_ascending": true
+    },
+    "GOLDBEES": {
+      "rows": 520,
+      "duplicates": 0,
+      "conflicting_duplicates": 0,
+      "unparseable_price": 0,
+      "non_positive": 0,
+      "bad_date": 0,
+      "observations": 520,
+      "first": "2024-10-18",
+      "last": "2026-11-30",
+      "missing_vs_union": 0,
+      "weekend_dated": [
+        "2025-02-01"
+      ],
+      "min": 61.79,
+      "max": 146.53,
+      "largest_daily_move": -0.1052,
+      "largest_daily_move_date": "2026-01-30",
+      "unchanged_close_days": 5,
+      "sorted_ascending": true
+    },
+    "GSEC10YEAR": {
+      "rows": 520,
+      "duplicates": 0,
+      "conflicting_duplicates": 0,
+      "unparseable_price": 0,
+      "non_positive": 0,
+      "bad_date": 0,
+      "observations": 520,
+      "first": "2024-10-18",
+      "last": "2026-11-30",
+      "missing_vs_union": 0,
+      "weekend_dated": [
+        "2025-02-01"
+      ],
+      "min": 27.03,
+      "max": 30.81,
+      "largest_daily_move": 0.0252,
+      "largest_daily_move_date": "2025-03-26",
+      "unchanged_close_days": 30,
+      "sorted_ascending": true
+    }
+  },
+  "spot_checks": [
+    {
+      "date": "2025-07-09",
+      "published": 286.5,
+      "csv": 286.5,
+      "source": "stoculator.com NIFTYBEES.NS history (Yahoo-derived; Close and Adj Close columns identical)",
+      "match": true
+    },
+    {
+      "date": "2025-07-10",
+      "published": 285.16,
+      "csv": 285.16,
+      "source": "stoculator.com NIFTYBEES.NS history; twelvedata.com NSE NIFTYBEES",
+      "match": true
+    },
+    {
+      "date": "2025-07-29",
+      "published": 280.09,
+      "csv": 280.09,
+      "source": "twelvedata.com NSE NIFTYBEES",
+      "match": true
+    },
+    {
+      "date": "2025-08-05",
+      "published": 278.14,
+      "csv": 278.14,
+      "source": "twelvedata.com NSE NIFTYBEES",
+      "match": true
+    },
+    {
+      "date": "2025-08-06",
+      "published": 277.31,
+      "csv": 277.31,
+      "source": "twelvedata.com NSE NIFTYBEES",
+      "match": true
+    },
+    {
+      "date": "2025-08-07",
+      "published": 277.29,
+      "csv": 277.29,
+      "source": "twelvedata.com NSE NIFTYBEES",
+      "match": true
+    },
+    {
+      "date": "2025-08-08",
+      "published": 275.14,
+      "csv": 275.14,
+      "source": "twelvedata.com NSE NIFTYBEES",
+      "match": true
+    },
+    {
+      "date": "2025-09-24",
+      "published": 282.88,
+      "csv": 282.88,
+      "source": "stoculator.com NIFTYBEES.NS history (Close == Adj Close)",
+      "match": true
+    },
+    {
+      "date": "2025-09-26",
+      "published": 278.74,
+      "csv": 278.74,
+      "source": "stoculator.com NIFTYBEES.NS history (Close == Adj Close)",
+      "match": true
+    },
+    {
+      "date": "2025-09-30",
+      "published": 277.52,
+      "csv": 277.52,
+      "source": "stoculator.com NIFTYBEES.NS history (Close == Adj Close)",
+      "match": true
+    },
+    {
+      "date": "2025-10-01",
+      "published": 280.51,
+      "csv": 280.51,
+      "source": "stoculator.com NIFTYBEES.NS history (Close == Adj Close)",
+      "match": true
+    },
+    {
+      "date": "2025-10-03",
+      "published": 281.16,
+      "csv": 281.16,
+      "source": "stoculator.com NIFTYBEES.NS history (Close == Adj Close)",
+      "match": true
+    }
+  ]
+}

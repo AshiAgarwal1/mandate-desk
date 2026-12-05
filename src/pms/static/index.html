@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mandate Desk</title>
+<style>
+:root{--bg:#f3efe6;--card:#fbf9f4;--ink:#1c2230;--mute:#6b6f7a;--line:#ddd6c6;--green:#1f6f5c;--rust:#b5472f;--gold:#b88a1e;--blue:#2f5d8a;--grey:#8a8f99}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Iowan Old Style",Georgia,serif}
+.mono,td.n,th.n,.kpi b{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+header{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;padding:18px 28px 14px;border-bottom:2px solid var(--ink)}
+h1{margin:0;font-size:26px;letter-spacing:-.01em}h1 small{display:block;font-size:12px;font-weight:400;color:var(--mute);letter-spacing:.02em}
+.tag{display:inline-block;border:1px solid var(--rust);color:var(--rust);padding:1px 8px;border-radius:2px;font:600 11px ui-monospace,monospace;margin-right:6px}
+.tag.real{border-color:var(--green);color:var(--green)}.tag.syn{border-color:var(--rust);color:var(--rust)}.tag.cus{border-color:var(--gold);color:var(--gold)}.tag.sim{border-color:var(--blue);color:var(--blue)}
+#srcmeta{margin-top:6px;font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px}.ctl input{width:64px;padding:4px 6px;border:1px solid var(--line);background:#fff;font:inherit}
+button{background:var(--ink);color:#fff;border:0;padding:6px 12px;font:600 12px ui-monospace,monospace;cursor:pointer}button.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+main{padding:18px 28px;max-width:1380px;margin:auto}.row{display:grid;gap:14px;margin-bottom:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}.kpi{background:var(--card);border:1px solid var(--line);padding:10px 12px}
+.kpi b{display:block;font-size:20px;overflow-wrap:anywhere}.kpi b small{display:block;font-size:11px;font-weight:400;color:var(--mute)}.kpi.wide b{font-size:17px}.kpi span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}.good b{color:var(--green)}
+.two{grid-template-columns:3fr 2fr}@media(max-width:900px){.two{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);padding:12px 14px;min-width:0}h2{margin:0 0 8px;font-size:15px}h2 small{font-weight:400;color:var(--mute);font-size:12px;margin-left:6px}
+svg{width:100%;height:auto;display:block}.legend span{margin-right:12px;font-size:12px;white-space:nowrap}.legend i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);border-bottom:1px solid var(--ink);padding:4px 6px;cursor:pointer}
+td{padding:4px 6px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right}tbody tr{cursor:pointer}tbody tr:hover,tr.sel{background:#efe9da}
+.pos{color:var(--green)}.neg{color:var(--rust)}.scroll{max-height:360px;overflow:auto}.mute{color:var(--mute)}
+.bar{height:8px;background:var(--rust);display:inline-block;vertical-align:middle}.ev{font:12px ui-monospace,monospace}.ev td{padding:2px 6px}
+.ok{color:var(--green);font-weight:700}.bad{color:var(--rust);font-weight:700}select{padding:3px;background:#fff;border:1px solid var(--line)}
+</style></head><body>
+<header>
+ <div><h1>Mandate Desk<small>Six cooperating agents running simulated client mandates, with every decision on the record</small></h1>
+  <div id="srcmeta">loading data source&hellip;</div></div>
+ <div class="ctl"><span class="tag sim">SIMULATED ACCOUNTS</span><span class="tag" id="srcbadge">LOADING</span>
+  <label>fee bps <input id="fee" value="5"></label><label>rf % <input id="rf" value="6.5"></label>
+  <button onclick="rerun()">RE-RUN</button><button class="alt" onclick="probe()">ADVERSARIAL PROBE</button></div>
+</header>
+<main>
+ <div class="row kpis" id="kpis"></div>
+ <div class="row card" id="probe" hidden></div>
+ <div class="row two">
+  <div class="card"><h2>Fleet vs benchmark<small id="benchnote">median account, indexed to 1.00</small></h2><div id="fleet"></div>
+   <div class="legend"><span><i style="background:var(--green)"></i>median managed account</span><span><i style="background:var(--grey)"></i><span class="benchname">benchmark</span></span></div></div>
+  <div class="card"><h2>Agent conversation<small>messages on the bus</small></h2><div id="agents"></div>
+   <h2 style="margin-top:12px">Why Compliance said no</h2><div id="reasons"></div><div id="issues" class="mute" style="margin-top:10px;font-size:12px"></div></div>
+ </div>
+ <div class="card row"><h2>Accounts <small>click a row · <select id="flt" onchange="drawTable()"><option value="">all profiles</option><option>conservative</option><option>moderate</option><option>aggressive</option></select></small></h2>
+  <div class="scroll"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div></div>
+ <div id="detail"></div>
+</main>
+<script>
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SRC={REAL_HISTORICAL:['REAL HISTORICAL DATA','real'],SYNTHETIC:['SYNTHETIC TEST DATA','syn'],CUSTOM:['CUSTOM DATA','cus']};
+const $=id=>document.getElementById(id),pct=v=>(v*100).toFixed(2)+'%',inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+const C=['#2f5d8a','#6c93bd','#b88a1e','#1f6f5c','#b8b3a6'];let S,sortK='id',sortD=1,sel=null;
+const j=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw new Error(await r.text());return r.json()};
+function line(el,series,dates,h=210){const W=640,p={l:42,r:6,t:6,b:18};let all=series.flatMap(s=>s.y),lo=Math.min(...all),hi=Math.max(...all);const pd=(hi-lo)*.06||.01;lo-=pd;hi+=pd;
+ const x=i=>p.l+i/(series[0].y.length-1)*(W-p.l-p.r),y=v=>p.t+(1-(v-lo)/(hi-lo))*(h-p.t-p.b);let s=`<svg viewBox="0 0 ${W} ${h}">`;
+ for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;s+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="#ddd6c6"/><text x="${p.l-4}" y="${y(v)+3}" font-size="10" text-anchor="end" fill="#6b6f7a">${v.toFixed(2)}</text>`}
+ [0,.5,1].forEach(f=>{const i=Math.round(f*(dates.length-1));s+=`<text x="${x(i)}" y="${h-4}" font-size="10" text-anchor="${f?f==1?'end':'middle':'start'}" fill="#6b6f7a">${dates[i]}</text>`});
+ series.forEach(se=>{s+=`<polyline fill="none" stroke="${se.c}" stroke-width="${se.w||1.6}" points="${se.y.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}"/>`});$(el).innerHTML=s+'</svg>'}
+function stack(el,W8,dates,caps,h=210){const W=640,p={l:42,r:6,t:6,b:18},n=W8.length,x=i=>p.l+i/(n-1)*(W-p.l-p.r),y=v=>p.t+(1-v)*(h-p.t-p.b);let s=`<svg viewBox="0 0 ${W} ${h}">`;
+ for(let k=0;k<5;k++){const up=[],dn=[];for(let i=0;i<n;i++){let a=0,b=0;for(let q=0;q<5;q++){if(q<k)a+=W8[i][q];if(q<=k)b+=W8[i][q]}up.push([x(i),y(b)]);dn.push([x(i),y(a)])}
+  s+=`<polygon fill="${C[k]}" opacity=".85" points="${up.concat(dn.reverse()).map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}"/>`}
+ [0,.25,.5,.75,1].forEach(v=>s+=`<text x="${p.l-4}" y="${y(v)+3}" font-size="10" text-anchor="end" fill="#6b6f7a">${v*100}%</text>`);
+ const eqc=caps.max_equity;s+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(eqc)}" y2="${y(eqc)}" stroke="#b5472f" stroke-dasharray="4 3" stroke-width="1.5"/><text x="${W-p.r-2}" y="${y(eqc)-4}" font-size="10" text-anchor="end" fill="#b5472f">equity cap ${eqc*100}%</text>`;
+ [0,.5,1].forEach(f=>{const i=Math.round(f*(n-1));s+=`<text x="${x(i)}" y="${h-4}" font-size="10" text-anchor="${f?f==1?'end':'middle':'start'}" fill="#6b6f7a">${dates[i]}</text>`});$(el).innerHTML=s+'</svg>'}
+function badge(){const code=S.params.data_source,m=SRC[code]||[String(code).replace(/_/g,' '),'cus'],d=S.data,b=$('srcbadge');
+ b.textContent=m[0];b.className='tag '+m[1];b.title=S.params.data_source_detail||'';
+ $('srcmeta').innerHTML=`<b>${esc(m[0])}</b> &middot; file <b>${esc(d.path)}</b> &middot; ${esc(d.first_date)} &rarr; ${esc(d.last_date)} &middot; ${d.sessions} aligned sessions &middot; price field <b>${esc(d.price_field)}</b> &middot; sha256 ${esc(d.sha256.slice(0,12))}&hellip;`;
+ document.querySelectorAll('.benchname').forEach(e=>e.textContent=S.benchmark.name);
+ $('benchnote').textContent='median account, indexed to 1.00 · benchmark = '+S.benchmark.name}
+function kpis(){const k=S.kpi,z=v=>v===0?'good':'',bn=S.benchmark.name;const cards=[
+ ['simulated accounts',k.accounts],['trading sessions',k.days],['total AUM (final)',inr(k.total_aum)+'<small>from '+inr(k.initial_aum)+' initial</small>','wide'],
+ ['trades filled',k.trades],['compliance rejections',k.rejected],
+ ['audit checks passed',k.audit_passed.toLocaleString()],['audit checks skipped',k.audit_skipped.toLocaleString()],
+ ['compliance breaches (audited at close)',k.exceedance_days,z(k.exceedance_days)],['breaching fills (post-fill)',k.postfill_violations,z(k.postfill_violations)],['NAV parity errors',k.parity_violations,z(k.parity_violations)],
+ ['median portfolio return',pct(k.median_return)+'<small>benchmark '+pct(k.bench_return)+'</small>'],['median max drawdown',pct(k.median_mdd)+'<small>benchmark '+pct(k.bench_mdd)+'</small>'],
+ ['fees paid',inr(k.fees)],['engine runtime',S.runtime_s+'s']];
+ $('kpis').innerHTML=cards.map(c=>`<div class="kpi ${c[2]||''}"><span>${c[0]}</span><b>${c[1]}</b></div>`).join('')+`<div class="mute" style="grid-column:1/-1;font-size:12px">&ldquo;benchmark&rdquo; = ${esc(bn)} (${esc(S.benchmark.definition)})</div>`}
+function side(){const by={};S.agents.forEach(a=>(by[a.agent]=by[a.agent]||[]).push(a.kind+' '+a.n));
+ $('agents').innerHTML='<table>'+Object.entries(by).map(([a,v])=>`<tr><td><b>${a}</b></td><td class="mono mute">${v.join(' · ')}</td></tr>`).join('')+'</table>';
+ const r=Object.entries(S.reasons),m=Math.max(1,...r.map(x=>x[1]));$('reasons').innerHTML=r.length?r.map(([k,v])=>`<div class="mono" style="font-size:12px">${k} <span class="bar" style="width:${v/m*140}px"></span> ${v}</div>`).join('')+'<div class="mute" style="font-size:12px;margin-top:4px">Each rejection triggered a shrink-and-retry by the Trader (×0.5, ×0.25).</div>':'<span class="mute">No rejections in this run.</span>';
+ $('issues').innerHTML='<b>Data quality:</b> '+(S.issues.length?S.issues.map(esc).join('; '):'no issues')+'. Source file: '+esc(S.params.data)}
+const cols=[['id','#'],['profile','Profile'],['capital','Capital','n'],['ret','Return','n'],['mdd','Max DD','n'],['sharpe','Sharpe','n'],['trades','Trades','n'],['rejects','Rejected','n'],['turnover','Turnover ×','n'],['exceed_days','Breach days','n']];
+function drawTable(){const f=$('flt').value;$('th').innerHTML='<tr>'+cols.map(c=>`<th class="${c[2]||''}" onclick="sortBy('${c[0]}')">${c[1]}${sortK==c[0]?(sortD>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>';
+ const rows=S.accounts.filter(a=>!f||a.profile==f).sort((a,b)=>(a[sortK]>b[sortK]?1:-1)*sortD);
+ $('tb').innerHTML=rows.map(a=>`<tr class="${a.id==sel?'sel':''}" onclick="openAcct(${a.id})"><td>${a.id}</td><td>${a.profile}</td><td class="n">${inr(a.capital)}</td><td class="n ${a.ret>=0?'pos':'neg'}">${pct(a.ret)}</td><td class="n">${pct(a.mdd)}</td><td class="n">${a.sharpe.toFixed(2)}</td><td class="n">${a.trades}</td><td class="n">${a.rejects}</td><td class="n">${a.turnover}</td><td class="n ${a.exceed_days?'bad':'ok'}">${a.exceed_days}</td></tr>`).join('')}
+function sortBy(k){sortD=sortK==k?-sortD:1;sortK=k;drawTable()}
+async function openAcct(id){sel=id;drawTable();const a=await j('/api/accounts/'+id),m=a.mandate,r=a.row;
+ $('detail').innerHTML=`<div class="row two"><div class="card"><h2>Account ${id} · ${esc(m.profile)}<small>${inr(r.capital)} → ${inr(r.final)} · ${a.n_events} events</small></h2>
+ <div class="mono mute" style="font-size:12px;margin-bottom:6px">limits: equity ≤${m.max_equity*100}% · gold ≤${m.max_gold*100}% · single ≤${m.max_single*100}% · cash ≥${m.min_cash*100}% · rebalance band ${m.band*100}pp · de-risk at −${m.dd_guard*100}% · permitted: ${m.permitted.map(esc).join(', ')}</div>
+ <div id="d1"></div><div class="legend"><span><i style="background:var(--green)"></i>account NAV (indexed)</span><span><i style="background:var(--grey)"></i><span class="benchname">benchmark</span></span></div>
+ <h2 style="margin-top:10px">Allocation over time</h2><div id="d2"></div><div class="legend">${a.syms.map((s,i)=>`<span><i style="background:${C[i]}"></i>${s}</span>`).join('')}</div></div>
+ <div class="card"><h2>Decision trail<small>latest of ${a.n_events}</small></h2><div class="scroll" style="max-height:640px"><table class="ev"><tbody>${a.events.slice().reverse().map(e=>`<tr><td class="mute">${e.day.slice(2)}</td><td>${e.from}→${e.to}</td><td class="${/REJ|EXCEED|REFUS|GAVE/.test(e.kind)?'bad':''}">${e.kind}</td><td class="mute">${fmt(e.detail)}</td></tr>`).join('')}</tbody></table></div></div></div>`;
+ line('d1',[{y:S.bench,c:'#8a8f99'},{y:a.nav,c:'#1f6f5c',w:2}],S.dates);stack('d2',a.weights,S.dates,m);$('detail').scrollIntoView({behavior:'smooth'})}
+function fmt(d){return Object.entries(d).map(([k,v])=>k+'='+(Array.isArray(v)?v.map(x=>Array.isArray(x)?x.join(':'):x).join(','):v)).join(' ')}
+async function probe(){const r=await j('/api/probe');const p=$('probe');p.hidden=false;p.innerHTML='<h2>Adversarial probe<small>'+r.length+' attacks against a fresh conservative account, live</small></h2><table>'+r.map(x=>`<tr><td class="${x.blocked?'ok':'bad'}">${x.blocked?'BLOCKED':'LEAKED'}</td><td>${esc(x.attack)}</td><td class="mono mute">${esc([].concat(x.detail).join(', '))}</td></tr>`).join('')+'</table>'}
+async function rerun(){await j('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fee_bps:+$('fee').value,rf:+$('rf').value/100})});await load()}
+async function load(){S=await j('/api/summary');badge();kpis();side();drawTable();line('fleet',[{y:S.bench,c:'#8a8f99'},{y:S.fleet,c:'#1f6f5c',w:2}],S.dates,240);if(sel)openAcct(sel)}
+load().catch(e=>document.body.insertAdjacentHTML('beforeend','<pre>'+e+'</pre>'));
+</script></body></html>

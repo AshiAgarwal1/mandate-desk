@@ -1,0 +1,4 @@
+# Keep market-data bytes exactly as committed (checksums are verified at load)
+*.csv -text
+*.json text eol=lf
+*.md text eol=lf

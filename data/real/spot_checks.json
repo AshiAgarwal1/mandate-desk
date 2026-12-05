@@ -1,0 +1,20 @@
+{
+  "purpose": "Independent spot-check of committed NIFTYBEES closes against public web pages, performed 2026-12-05 during the final audit. Values copied verbatim from the pages; re-compared against the CSV by scripts/data_integrity.py and tests. Not a substitute for an archived raw API response.",
+  "instrument": "NIFTYBEES",
+  "tolerance": 0.001,
+  "checks": [
+    {"date": "2025-07-09", "close": 286.50, "source": "stoculator.com NIFTYBEES.NS history (Yahoo-derived; Close and Adj Close columns identical)"},
+    {"date": "2025-07-10", "close": 285.16, "source": "stoculator.com NIFTYBEES.NS history; twelvedata.com NSE NIFTYBEES"},
+    {"date": "2025-07-29", "close": 280.09, "source": "twelvedata.com NSE NIFTYBEES"},
+    {"date": "2025-08-05", "close": 278.14, "source": "twelvedata.com NSE NIFTYBEES"},
+    {"date": "2025-08-06", "close": 277.31, "source": "twelvedata.com NSE NIFTYBEES"},
+    {"date": "2025-08-07", "close": 277.29, "source": "twelvedata.com NSE NIFTYBEES"},
+    {"date": "2025-08-08", "close": 275.14, "source": "twelvedata.com NSE NIFTYBEES"},
+    {"date": "2025-09-24", "close": 282.88, "source": "stoculator.com NIFTYBEES.NS history (Close == Adj Close)"},
+    {"date": "2025-09-26", "close": 278.74, "source": "stoculator.com NIFTYBEES.NS history (Close == Adj Close)"},
+    {"date": "2025-09-30", "close": 277.52, "source": "stoculator.com NIFTYBEES.NS history (Close == Adj Close)"},
+    {"date": "2025-10-01", "close": 280.51, "source": "stoculator.com NIFTYBEES.NS history (Close == Adj Close)"},
+    {"date": "2025-10-03", "close": 281.16, "source": "stoculator.com NIFTYBEES.NS history (Close == Adj Close)"}
+  ],
+  "excluded_comparisons": "Quotes from BSE pages (BSE prices differ from NSE) and delayed intraday quotes were compared but are not counted: 2025-04-11, 2025-04-25, 2025-12-15 differ by 0.12-0.14 for that reason. 2025-12-11 and 2025-12-12 agree within 0.01 on a delayed-quote page and are likewise not counted."
+}
