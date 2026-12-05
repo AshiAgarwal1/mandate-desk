@@ -1,8 +1,8 @@
 # Problem 5 – Autonomous Portfolio Management System
 **Candidate Name:** Ashi Agarwal
 **Institution & Roll Identifier:** VIT Bhopal University | 23BCE10206
-**GitHub Repository Link:** MY GITHUB REPOSITORY URL 
-**Target Commit Hash:** SHA WILL BE ADDED AFTER INITIAL PUSH
+**GitHub Repository Link:** https://github.com/AshiAgarwal1/mandate-desk 
+**Target Commit Hash:** 8059823fa90fb431e6584e876a086f450991d63b
 
 ## 1. Problem Definition
 Manage 50 client portfolios over 520 trading sessions with zero compliance breaches and zero unsuitable trades. Each client has a mandate: instrument whitelist, equity/gold/single-name caps, minimum cash, rebalance band, drawdown guard. No client data was supplied, so 50 accounts are generated (seed 42) and labelled simulated.
